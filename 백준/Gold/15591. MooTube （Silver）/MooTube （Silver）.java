@@ -1,30 +1,30 @@
+
 import java.io.*;
 import java.util.*;
 
 
 public class Main {
 	static class Node{
-		int num;
-		int weight;
+		int e;
+		int w;
 		
-		public Node(int num, int weight) {
-			this.num = num;
-			this.weight = weight;
+		public Node(int e, int w) {
+			this.e = e;
+			this.w = w;
 		}
 	}
-	
-	static int N, Q;
 	
 	public static void main(String[] args) throws Exception {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 		StringTokenizer st = new StringTokenizer(br.readLine());
-		N = Integer.parseInt(st.nextToken());
-		Q = Integer.parseInt(st.nextToken());
 		
-		List<Node>[] graph = new ArrayList[N+1];
+		int N = Integer.parseInt(st.nextToken());
+		int Q = Integer.parseInt(st.nextToken());
+		
+		List<Node>[] nodes = new ArrayList[N+1];
 		
 		for(int i=1; i<=N; i++) {
-			graph[i] = new ArrayList<>();
+			nodes[i] = new ArrayList<>();
 		}
 		
 		for(int i=0; i<N-1; i++) {
@@ -34,47 +34,47 @@ public class Main {
 			int q = Integer.parseInt(st.nextToken());
 			int r = Integer.parseInt(st.nextToken());
 			
-			graph[p].add(new Node(q, r));
-			graph[q].add(new Node(p, r));
+			nodes[p].add(new Node(q, r));
+			nodes[q].add(new Node(p, r));
 		}
-		
 		
 		for(int i=0; i<Q; i++) {
 			st = new StringTokenizer(br.readLine());
-
-			int K = Integer.parseInt(st.nextToken());
-			int V = Integer.parseInt(st.nextToken());
+			int k = Integer.parseInt(st.nextToken());
+			int v = Integer.parseInt(st.nextToken());
 			
 			boolean[] visited = new boolean[N+1];
 			Queue<Node> queue = new LinkedList<>();
+			queue.offer(new Node(v, Integer.MAX_VALUE));
+			visited[v] = true;
 			
-			queue.offer(new Node(V, Integer.MAX_VALUE));
-			visited[V] = true;
-			
-			int count = 0;
+			int cnt = 0;
 			
 			while(!queue.isEmpty()) {
-				Node current = queue.poll();
+				Node cur = queue.poll();
 				
-				for(Node next : graph[current.num]) {
-					if(visited[next.num]) {
+				for(Node next : nodes[cur.e]) {
+					if(visited[next.e]) {
 						continue;
 					}
+
+					int min = Math.min(cur.w, next.w);
 					
-					visited[next.num] = true;
-					
-					int min = Math.min(current.weight, next.weight);
-					
-					if(min >= K) {
-						count++;
-						queue.offer(new Node(next.num, min));
+					if(k <= min) {
+						cnt++;
+						queue.offer(new Node(next.e, min));
+						visited[next.e] = true;
 					}
+					
 				}
+				
 			}
-			System.out.println(count);
-		
+			
+			System.out.println(cnt);
 		}
+		
 	}
 	
 	
 }
+
