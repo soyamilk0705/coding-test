@@ -22,16 +22,15 @@ public class Main {
 				break;
 			}
 			
-			Integer[] arr = {a, b, c};
-			Arrays.sort(arr);
+			int max = Math.max(a, Math.max(b, c));
 			
-			if(arr[2] >= arr[0] + arr[1]) {
-					sb.append("Invalid\n");
+			if(max >= a + b + c - max) {
+				sb.append("Invalid\n");
 			} else if(a == b && b == c) {
 				sb.append("Equilateral\n");
 			} else if(a == b || b == c || a == c) {
 				sb.append("Isosceles\n");
-			} else if(a != b && b != c && a != c) {
+			} else {
 				sb.append("Scalene\n");
 			}
 		}
@@ -41,3 +40,4 @@ public class Main {
 	
 	
 }
+
