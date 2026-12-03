@@ -1,9 +1,11 @@
 
+
 import java.io.*;
 import java.util.*;
 
 
 public class Main {
+	
 	
 	public static void main(String[] args) throws Exception {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -11,72 +13,80 @@ public class Main {
 		int R = Integer.parseInt(st.nextToken());
 		int C = Integer.parseInt(st.nextToken());
 		int N = Integer.parseInt(st.nextToken());
+
 		
-		String[][] board = new String[R][C];
+		int[] dx = {-1, 1, 0, 0};
+		int[] dy = {0, 0, -1, 1};
+		
 		int[][] bomb = new int[R][C];
 		
 		for(int i=0; i<R; i++) {
 			String line = br.readLine();
 			
 			for(int j=0; j<C; j++) {
-				board[i][j] = String.valueOf(line.charAt(j));
-				if(board[i][j].equals("O")) {
+				if(line.charAt(j) == 'O') {
 					bomb[i][j] = 0;
 				} else {
 					bomb[i][j] = -1;
 				}
 			}
+			
 		}
 		
-		
-		int time = 1;
-		int min = 0;
-		
-		int[] dx = {-1, 1, 0, 0};
-		int[] dy = {0, 0, -1, 1};
-		
-		while(time < N) {
-			time++;
-			
-			if(time - min == 3) {
+		for(int time = 2; time <= N; time++) {
+			if(time % 2 == 0) {
 				for(int i=0; i<R; i++) {
 					for(int j=0; j<C; j++) {
-						if(bomb[i][j] == min) {
-							board[i][j] = ".";
-							bomb[i][j] = -1;
+						if(bomb[i][j] == -1) {
+							bomb[i][j] = time;
+						}
+					}
+				}
+			} else {
+				boolean[][] remove = new boolean[R][C];
+				
+				for(int i=0; i<R; i++) {
+					for(int j=0; j<C; j++) {
+						if(bomb[i][j] == time - 3) {
+							remove[i][j] = true;
+							
 							for(int k=0; k<4; k++) {
 								int nx = i + dx[k];
 								int ny = j + dy[k];
-							
-								if(nx >= 0 && nx < R && ny >= 0 && ny < C && bomb[nx][ny] != min) {
-									board[nx][ny] = ".";
-									bomb[nx][ny] = -1;
+								
+								if(nx >= 0 && nx < R && ny >= 0 && ny < C) {
+									remove[nx][ny] = true;
 								}
 							}
 						}
 					}
 				}
-				min+=2;
-			} else {
-				for(int i=0; i<R; i++) {
-					for(int j=0; j<C; j++) {
-						if(bomb[i][j] == -1) {
-							board[i][j] = "O";
-							bomb[i][j] = time;
-						}
-					}
-				}
+				
+				
+				for (int i = 0; i<R; i++) {
+		            for (int j = 0; j<C; j++) {
+		                if (remove[i][j]) {
+		                    bomb[i][j] = -1;
+		                }
+		            }
+		        }
+				
 			}
 		}
+		
+		StringBuilder sb = new StringBuilder();
 		
 		for(int i=0; i<R; i++) {
 			for(int j=0; j<C; j++) {
-				System.out.print(board[i][j]);
+				sb.append(bomb[i][j] == -1 ? '.' : 'O');
 			}
-			System.out.println();
+			sb.append('\n');
 		}
 		
+		System.out.print(sb.toString());
 	}
 	
 	
 }
+
+
