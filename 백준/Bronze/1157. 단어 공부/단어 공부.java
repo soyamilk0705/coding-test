@@ -2,42 +2,41 @@
 import java.io.*;
 import java.util.*;
 
+
 public class Main {
 	public static void main(String[] args) throws Exception {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 		String str = br.readLine();
-		char answer = ' ';
 		Map<Character, Integer> map = new HashMap<>();
-
-		int maxValue = 0;
+		
+		int max = Integer.MIN_VALUE;
+		
+		if(str.length() == 1) {
+			System.out.println(Character.toUpperCase(str.charAt(0)));
+			return;
+		}
 		
 		for(char c : str.toCharArray()) {
-			char key = Character.toUpperCase(c);
-			
-			if(map.containsKey(key)) {
-				map.replace(key, map.get(key) + 1);
-			} else {
-				map.put(key, 1);
-			}
-
-			maxValue = Math.max(maxValue, map.get(key));
+			c = Character.toUpperCase(c);
+			map.put(c, map.getOrDefault(c, 0)+1);
+			max = Math.max(max, map.get(c));
 		}
 		
-		boolean flag = false;
+		String answer = "";
 		
-		for(char key : map.keySet()) {
-			if(maxValue == map.get(key)) {
-				if(flag) {
-					answer = '?';
-					break;
-				} else {
-					answer = key;
-					flag = true;
-				}
+		for(Character key : map.keySet()) {
+			if(map.get(key) == max) {
+				answer += key;
 			}
 		}
 		
-		System.out.println(answer);
 		
+		if(answer.length() > 1) {
+			System.out.println("?");
+		} else {
+			System.out.println(answer);
+		}
+		
+	
 	}
 }
