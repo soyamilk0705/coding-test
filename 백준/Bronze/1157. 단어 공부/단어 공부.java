@@ -1,31 +1,42 @@
-
 import java.io.*;
 import java.util.*;
 
 
 public class Main {
+	
 	public static void main(String[] args) throws Exception {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		String word = br.readLine().toUpperCase();
+		String str = br.readLine().toUpperCase();
 		
-		int[] count = new int[26];
+		int[] arr = new int[26];
+		int max = Integer.MIN_VALUE;
 		
-		for(int i=0; i<word.length(); i++) {
-			count[word.charAt(i) - 'A']++;
+		
+		for(char c : str.toCharArray()) {
+			arr[c - 'A']++;
+			max = Math.max(arr[c-'A'], max);
 		}
-	
-		int max = 0;
-		char result = '?';
+		
+		boolean found = false;
+		char answer = '?';
 		
 		for(int i=0; i<26; i++) {
-			if(count[i] > max) {
-				max = count[i];
-				result = (char) (i + 'A');
-			} else if(count[i] == max) {
-				result = '?';
+			if(arr[i] == max) {
+				if(found) {
+					System.out.println("?");
+					return;
+				} else {
+					found = true;
+					answer = (char) (i + 'A');
+				}
+				
 			}
 		}
 		
-		System.out.println(result);
+		System.out.println(answer);
+		
+		
 	}
+	
+	
 }
