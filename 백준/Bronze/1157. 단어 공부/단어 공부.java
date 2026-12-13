@@ -1,3 +1,4 @@
+
 import java.io.*;
 import java.util.*;
 
@@ -8,28 +9,22 @@ public class Main {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 		String str = br.readLine().toUpperCase();
 		
-		int[] arr = new int[26];
-		int max = Integer.MIN_VALUE;
+		int[] count = new int[26];
 		
 		
 		for(char c : str.toCharArray()) {
-			arr[c - 'A']++;
-			max = Math.max(arr[c-'A'], max);
+			count[c - 'A']++;
 		}
 		
-		boolean found = false;
+		int max = 0;
 		char answer = '?';
 		
 		for(int i=0; i<26; i++) {
-			if(arr[i] == max) {
-				if(found) {
-					System.out.println("?");
-					return;
-				} else {
-					found = true;
-					answer = (char) (i + 'A');
-				}
-				
+			if(count[i] > max) {
+				max = count[i];
+				answer = (char) (i + 'A');
+			} else if(count[i] == max){
+				answer = '?';
 			}
 		}
 		
