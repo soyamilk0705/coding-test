@@ -8,7 +8,6 @@ public class Main {
 	
 	public static void main(String[] args) throws Exception {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		
 		int P = Integer.parseInt(br.readLine());
 		
 		StringBuilder sb = new StringBuilder();
@@ -16,17 +15,15 @@ public class Main {
 		
 		for(int i=0; i<P; i++) {
 			st = new StringTokenizer(br.readLine());
+			int[] height = new int[20];
 			
 			int num = Integer.parseInt(st.nextToken());
 			
-
-			int[] heights = new int[20];
-			
 			for(int j=0; j<20; j++) {
-				heights[j] = Integer.parseInt(st.nextToken());
+				height[j] = Integer.parseInt(st.nextToken());
 			}
 			
-			int cnt = play(heights);
+			int cnt = play(height);
 			
 			sb.append(num).append(" ").append(cnt).append("\n");
 			
@@ -36,25 +33,25 @@ public class Main {
 		
 	}
 	
-	static int play(int[] heights) {
+	static int play(int[] height) {
 		int cnt = 0;
 		
 		for(int i=1; i<20; i++) {
-			int current = heights[i];
+			int current = height[i];
 			int j = i-1;
 			
-			while(j >= 0 && heights[j] > current) {
-				heights[j+1] = heights[j];
-				cnt++;
+			while(j >= 0 && height[j] > current) {
+				height[j+1] = height[j];
 				j--;
+				cnt++;
 			}
 			
-			heights[j+1] = current;
+			height[j+1] = current;
 		}
 		
 		return cnt;
-		
 	}
+	
 }
 
 
