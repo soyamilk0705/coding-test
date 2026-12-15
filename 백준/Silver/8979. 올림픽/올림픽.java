@@ -1,36 +1,8 @@
-
 import java.io.*;
 import java.util.*;
 
 
 public class Main {
-	static class Country implements Comparable<Country>{
-		int num;
-		int gold;
-		int silver;
-		int blonze;
-		
-		public Country(int num, int gold, int silver, int blonze) {
-			this.num = num;
-			this.gold = gold;
-			this.silver = silver;
-			this.blonze = blonze;
-		}
-		
-		
-		@Override
-		public int compareTo(Country o) {
-			if(this.gold == o.gold) {
-				if(this.silver == o.silver) {
-					return o.blonze - this.blonze;
-				}
-				return o.silver - this.silver;
-			}
-			return o.gold - this.gold;
-		}
-		
-		
-	}
 	
 	public static void main(String[] args) throws Exception {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -39,45 +11,40 @@ public class Main {
 		int N = Integer.parseInt(st.nextToken());
 		int K = Integer.parseInt(st.nextToken());
 		
-		List<Country> countries = new ArrayList<>();
+		int[][] countries = new int[N][4];
 		
 		for(int i=0; i<N; i++) {
 			st = new StringTokenizer(br.readLine());
-
-			int name = Integer.parseInt(st.nextToken());
-			int gold = Integer.parseInt(st.nextToken());
-			int silver = Integer.parseInt(st.nextToken());
-			int blonze = Integer.parseInt(st.nextToken());
 			
-			countries.add(new Country(name, gold, silver, blonze));
-			
-		}
-		
-		Collections.sort(countries);
-		
-		if(countries.get(0).num == K) {
-			System.out.println(1);
-			return;
-		}
-		
-		int score = 1;
-		int eqCnt = 0;
-		
-		for(int i=1; i<N; i++) {
-			
-			Country c1 = countries.get(i-1);
-			Country c2 = countries.get(i);
-			
-			if(c1.gold == c2.gold && c1.silver == c2.silver && c1.blonze == c2.blonze) {
-				eqCnt++;
-			} else {
-				score += eqCnt + 1;
-				eqCnt = 0;
+			for(int j=0; j<4; j++) {
+				countries[i][j] = Integer.parseInt(st.nextToken());
 			}
-			
-			if(c2.num == K) {
-				System.out.println(score);
-				return;
+		}
+		
+		Arrays.sort(countries, (a, b) -> {
+			if(a[1] != b[1]) {
+				return Integer.compare(b[1], a[1]);
+			}
+			if(a[2] != b[2]) {
+				return Integer.compare(b[2], a[2]);
+			}
+			return Integer.compare(b[3], a[3]);
+		});
+		
+		int rank = 1;
+		
+		for(int i=0; i<N; i++) {
+			if(countries[i][0] == K) {
+				for(int j=i-1; j>=0; j--) {
+					if(countries[i][1] != countries[j][1]
+							|| countries[i][2] != countries[j][2]
+							|| countries[i][3] != countries[j][3]) {
+						rank = j+2;
+						break;
+					}
+				}
+				System.out.println(rank);
+				break;
 			}
 		}
 
