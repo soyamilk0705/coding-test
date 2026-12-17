@@ -10,7 +10,6 @@ public class Main {
 		StringTokenizer st;
 		StringBuilder sb = new StringBuilder();
 		
-		
 		while(true) {
 			st = new StringTokenizer(br.readLine());
 			int a = Integer.parseInt(st.nextToken());
@@ -24,7 +23,7 @@ public class Main {
 			
 			int max = Math.max(a, Math.max(b, c));
 			
-			if(max >= a + b + c - max) {
+			if(max >= a+b+c-max) {
 				sb.append("Invalid\n");
 			} else if(a == b && b == c) {
 				sb.append("Equilateral\n");
@@ -38,6 +37,4 @@ public class Main {
 		System.out.println(sb.toString());
 	}
 	
-	
 }
-
